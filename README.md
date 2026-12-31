@@ -46,6 +46,10 @@ un despliegue multi-instancia, configura PostgreSQL mediante variables de entorn
 - `ADMIN_PASSWORD` (solo se aplica al crear la cuenta semilla)
 - `SESSION_COOKIE_SECURE=true` detrás de HTTPS
 
+El `Dockerfile` activa automáticamente el perfil `neon` en producción. En Render
+debes definir las tres variables de PostgreSQL anteriores; de lo contrario el
+servicio no podrá iniciar correctamente en lugar de caer silenciosamente en H2.
+
 Protege esas variables en el gestor de secretos de tu plataforma. No publiques
 la base H2 ni la carpeta `data/`. La sesión usa cookie HttpOnly, SameSite=Lax y
 protección CSRF; el backend comprueba los permisos administrativos en cada

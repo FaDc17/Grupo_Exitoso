@@ -106,11 +106,12 @@
 
   async function init() {
     try {
-      state = await api('/api/content');
-      state.left4dead = state.left4dead || {people:[],scores:[]};
-      state.left4dead.people = state.left4dead.people || [];
-      state.left4dead.scores = state.left4dead.scores || [];
       session = await api('/api/auth/me');
+      if (!session) {
+        renderAuthGate();
+        return;
+      }
+      await loadContent();
       adminView = window.location.pathname === '/admin' && isAdmin();
       if (window.location.pathname === '/admin' && !isAdmin()) {
         window.history.replaceState({}, '', '/');
@@ -120,6 +121,13 @@
       showError(error.message);
       render();
     }
+  }
+
+  async function loadContent() {
+    state = await api('/api/content');
+    state.left4dead = state.left4dead || {people:[],scores:[]};
+    state.left4dead.people = state.left4dead.people || [];
+    state.left4dead.scores = state.left4dead.scores || [];
   }
 
   function loadState() {
@@ -198,6 +206,25 @@
     document.documentElement.dataset.edition = 'arcade';
     renderHeader();
     renderMain();
+    renderFooter();
+  }
+
+  function renderAuthGate() {
+    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.edition = 'arcade';
+    document.getElementById('pf-header').innerHTML = '';
+    document.getElementById('main-content').innerHTML = `
+      <section class="pf-section ge-auth-gate">
+        <div class="container text-center">
+          <p class="pf-kicker">GRUPO EXITOSO · ACCESO</p>
+          <h1 class="pf-section-title">Inicia sesión para entrar</h1>
+          <p class="pf-text-muted mb-4">Regístrate o inicia sesión para ver el contenido del grupo.</p>
+          <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <button class="pf-btn pf-btn-primary" data-action="login">Iniciar sesión</button>
+            <button class="pf-btn pf-btn-secondary" data-action="register">Registrarse</button>
+          </div>
+        </div>
+      </section>`;
     renderFooter();
   }
 
@@ -481,7 +508,7 @@
         if (data.password !== data.confirm) { alertEl.innerHTML='<div class="ge-alert">Las contraseñas no coinciden.</div>'; return; }
         try {
           session = await api('/api/auth/register', {method:'POST', body:JSON.stringify({name:data.name,email:data.gmail,password:data.password})});
-          closeModal(); adminView=false; render();
+          await loadContent(); closeModal(); adminView=false; render();
         } catch (error) {
           alertEl.innerHTML=`<div class="ge-alert">${esc(error.message)}</div>`;
         }
@@ -493,7 +520,7 @@
       ], 'Entrar', async data => {
         try {
           session = await api('/api/auth/login', {method:'POST', body:JSON.stringify({login:data.login,password:data.password})});
-          closeModal(); adminView=false; render();
+          await loadContent(); closeModal(); adminView=false; render();
         } catch (error) {
           document.getElementById('ge-modal-alert').innerHTML=`<div class="ge-alert">${esc(error.message)}</div>`;
         }
@@ -903,7 +930,7 @@
     if(action==='login'||action==='register'){openAuth(action);return;}
     if(action==='close-modal'){closeModal();return;}
     if(action==='logout') {
-      try { await api('/api/auth/logout',{method:'POST'});session=null;adminView=false;render(); }
+      try { await api('/api/auth/logout',{method:'POST'});session=null;adminView=false;renderAuthGate(); }
       catch(error){showError(error.message);}
       return;
     }

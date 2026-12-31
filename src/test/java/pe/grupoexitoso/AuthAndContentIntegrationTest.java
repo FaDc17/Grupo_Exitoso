@@ -112,7 +112,7 @@ class AuthAndContentIntegrationTest {
                 .andExpect(jsonPath("$.left4dead.people[0].name").value("Invitado"))
                 .andExpect(jsonPath("$.left4dead.scores[0].points").value(15));
 
-        mvc.perform(get("/api/content"))
+        mvc.perform(get("/api/content").session(session))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.left4dead.people").isArray())
                 .andExpect(jsonPath("$.left4dead.people[0].name").value("Invitado"))
@@ -138,7 +138,7 @@ class AuthAndContentIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.hero.title").value("Actualizado"));
 
-        mvc.perform(get("/api/content"))
+        mvc.perform(get("/api/content").session(session))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.hero.title").value("Actualizado"));
     }
