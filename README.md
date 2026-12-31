@@ -67,6 +67,12 @@ se usa en el servidor; no la agregues al frontend ni la publiques. Se aceptan
 imágenes PNG, JPEG y GIF de hasta 2 MB. Si faltan credenciales, la aplicación
 arranca normalmente, pero la carga de imágenes devuelve un error de configuración.
 
+En Render crea las tres variables como **Environment Variables** (no como variables
+del navegador): `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` y
+`CLOUDINARY_API_SECRET`. `CLOUDINARY_CLOUD_NAME` es el valor que aparece en
+Cloudinary como **Cloud name** dentro de Product Environment, no el nombre de la
+cuenta ni la palabra `Root`.
+
 ### Neon PostgreSQL
 
 1. Crea un proyecto y una base vacía en Neon. Copia la cadena JDBC de Neon

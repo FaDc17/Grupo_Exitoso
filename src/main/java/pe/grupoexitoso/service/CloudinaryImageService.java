@@ -15,9 +15,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 public class CloudinaryImageService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(CloudinaryImageService.class);
     private static final long MAX_IMAGE_BYTES = 2L * 1024 * 1024;
     private static final int MAX_IMAGE_DIMENSION = 8_192;
     private static final long MAX_IMAGE_PIXELS = 40_000_000L;
@@ -62,10 +65,12 @@ public class CloudinaryImageService {
         Map<?, ?> result;
         try {
             result = cloudinary.uploader().upload(
-                    bytes, ObjectUtils.asMap("resource_type", "image", "folder", "grupo-exitoso"));
+                     bytes, ObjectUtils.asMap("resource_type", "image", "folder", "grupo-exitoso"));
         } catch (IOException exception) {
+            LOGGER.error("Error de red al subir una imagen a Cloudinary (cloud_name={})", cloudName, exception);
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "No se pudo conectar con Cloudinary.", exception);
         } catch (RuntimeException exception) {
+            LOGGER.error("Cloudinary rechazó la imagen (cloud_name={})", cloudName, exception);
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Cloudinary rechazó la carga de la imagen.", exception);
         }
         Object secureUrl = result.get("secure_url");

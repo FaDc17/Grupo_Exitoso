@@ -102,6 +102,7 @@
   let calendarFilter = 'all';
   let adminTab = 'portada';
   let adminView = false;
+  let csrfRequest = null;
 
   async function init() {
     try {
@@ -126,9 +127,18 @@
   }
 
   async function csrfToken() {
-    const response = await fetch('/api/auth/csrf');
-    if (!response.ok) throw new Error('No se pudo iniciar una solicitud segura.');
-    return response.text();
+    if (!csrfRequest) {
+      csrfRequest = fetch('/api/auth/csrf', {credentials:'same-origin'})
+        .then(async response => {
+          if (!response.ok) throw new Error('No se pudo iniciar una solicitud segura.');
+          return response.text();
+        })
+        .catch(error => {
+          csrfRequest = null;
+          throw error;
+        });
+    }
+    return csrfRequest;
   }
 
   async function api(url, options) {
@@ -143,6 +153,8 @@
       try { result = JSON.parse(text); } catch (_) { result = text; }
     }
     if (!response.ok) {
+      // Si la sesión cambió, permite obtener un token nuevo en la siguiente acción.
+      if (response.status === 403) csrfRequest = null;
       const message = result && result.error ? result.error : result && result.message ? result.message : `La solicitud falló (${response.status}).`;
       throw new Error(message);
     }
