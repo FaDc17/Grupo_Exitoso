@@ -1,0 +1,277 @@
+/* ==========================================================================
+   PixelFolio — Edition Themes & Design Tokens (themes.css)
+   Supports three distinct editions via [data-edition="arcade|handheld|cyber"]
+   and light/dark polarity via [data-theme="light|dark"] on <html>.
+   ========================================================================== */
+
+:root {
+  /* Typography System */
+  --pf-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --pf-font-pixel: 'Press Start 2P', monospace;
+  --pf-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --pf-font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spatial & Radius Tokens */
+  --pf-radius-sm: 4px;
+  --pf-radius-md: 8px;
+  --pf-radius-lg: 12px;
+  --pf-border-width: 2px;
+  --pf-shadow-offset: 4px;
+  --pf-shadow-offset-lg: 6px;
+  --pf-transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  --pf-transition-base: 260ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Default Tokens (Edition 01: Colorful Arcade - Light) */
+  --pf-bg: #F7F5EF;
+  --pf-bg-alt: #EFECE3;
+  --pf-surface: #FFFFFF;
+  --pf-surface-elevated: #FFFDF8;
+  --pf-surface-muted: #F0EDE4;
+  --pf-ink: #15152B;
+  --pf-ink-muted: #4A4A68;
+  --pf-ink-subtle: #666687;
+  --pf-border: #15152B;
+  --pf-border-subtle: rgba(21, 21, 43, 0.14);
+
+  --pf-primary: #7546FF;
+  --pf-primary-hover: #5E32E0;
+  --pf-primary-ink: #FFFFFF;
+
+  --pf-secondary: #26D9E8;
+  --pf-secondary-ink: #15152B;
+
+  --pf-accent: #FFD84D;
+  --pf-accent-ink: #15152B;
+
+  --pf-pink: #FF639D;
+  --pf-pink-ink: #15152B;
+
+  --pf-success: #16A34A;
+  --pf-warning: #D97706;
+  --pf-danger: #DC2626;
+
+  --pf-shadow: 4px 4px 0px #15152B;
+  --pf-shadow-lg: 6px 6px 0px #15152B;
+  --pf-shadow-hover: 2px 2px 0px #15152B;
+  --pf-glow: none;
+  --pf-grid-color: rgba(21, 21, 43, 0.055);
+  --pf-header-bg: rgba(247, 245, 239, 0.94);
+  --pf-marquee-bg: #15152B;
+  --pf-marquee-ink: #FFD84D;
+  --pf-code-bg: #15152B;
+  --pf-code-ink: #26D9E8;
+}
+
+/* ==========================================================================
+   EDITION 01: COLORFUL ARCADE — DARK MODE
+   ========================================================================== */
+html[data-edition="arcade"][data-theme="dark"] {
+  --pf-bg: #121226;
+  --pf-bg-alt: #181833;
+  --pf-surface: #1D1D3B;
+  --pf-surface-elevated: #242447;
+  --pf-surface-muted: #16162E;
+  --pf-ink: #F7F5EF;
+  --pf-ink-muted: #C7C6DF;
+  --pf-ink-subtle: #9A98BC;
+  --pf-border: #8E6BFF;
+  --pf-border-subtle: rgba(142, 107, 255, 0.24);
+
+  --pf-primary: #8E6BFF;
+  --pf-primary-hover: #A386FF;
+  --pf-primary-ink: #121226;
+
+  --pf-secondary: #26D9E8;
+  --pf-secondary-ink: #121226;
+
+  --pf-accent: #FFD84D;
+  --pf-accent-ink: #121226;
+
+  --pf-pink: #FF639D;
+  --pf-pink-ink: #121226;
+
+  --pf-shadow: 4px 4px 0px #070712;
+  --pf-shadow-lg: 6px 6px 0px #070712;
+  --pf-shadow-hover: 2px 2px 0px #070712;
+  --pf-grid-color: rgba(142, 107, 255, 0.08);
+  --pf-header-bg: rgba(18, 18, 38, 0.94);
+  --pf-marquee-bg: #7546FF;
+  --pf-marquee-ink: #FFD84D;
+  --pf-code-bg: #0B0B1A;
+  --pf-code-ink: #26D9E8;
+}
+
+/* ==========================================================================
+   EDITION 02: GAME BOY HANDHELD — CLASSIC OLIVE LCD (LIGHT DEFAULT)
+   ========================================================================== */
+html[data-edition="handheld"] {
+  --pf-radius-sm: 2px;
+  --pf-radius-md: 4px;
+  --pf-radius-lg: 6px;
+
+  --pf-bg: #E8EED0;
+  --pf-bg-alt: #DCE5B8;
+  --pf-surface: #C5D78A;
+  --pf-surface-elevated: #D4E3A2;
+  --pf-surface-muted: #B6CA75;
+  --pf-ink: #1F321E;
+  --pf-ink-muted: #2F492D;
+  --pf-ink-subtle: #446241;
+  --pf-border: #253A24;
+  --pf-border-subtle: rgba(37, 58, 36, 0.24);
+
+  --pf-primary: #253A24;
+  --pf-primary-hover: #182717;
+  --pf-primary-ink: #E8EED0;
+
+  --pf-secondary: #8BAC0F;
+  --pf-secondary-ink: #1F321E;
+
+  --pf-accent: #8BAC0F;
+  --pf-accent-ink: #1F321E;
+
+  --pf-pink: #6B8B4E;
+  --pf-pink-ink: #E8EED0;
+
+  --pf-success: #253A24;
+  --pf-warning: #4B6627;
+  --pf-danger: #7A2E2E;
+
+  --pf-shadow: 4px 4px 0px #253A24;
+  --pf-shadow-lg: 6px 6px 0px #253A24;
+  --pf-shadow-hover: 2px 2px 0px #253A24;
+  --pf-glow: none;
+  --pf-grid-color: rgba(37, 58, 36, 0.08);
+  --pf-header-bg: rgba(232, 238, 208, 0.94);
+  --pf-marquee-bg: #253A24;
+  --pf-marquee-ink: #C5D78A;
+  --pf-code-bg: #253A24;
+  --pf-code-ink: #C5D78A;
+}
+
+/* ==========================================================================
+   EDITION 02: GAME BOY HANDHELD — BACKLIT POCKET NIGHT (DARK MODE)
+   ========================================================================== */
+html[data-edition="handheld"][data-theme="dark"] {
+  --pf-bg: #172516;
+  --pf-bg-alt: #1E301D;
+  --pf-surface: #233822;
+  --pf-surface-elevated: #2A4329;
+  --pf-surface-muted: #1A2B19;
+  --pf-ink: #E8EED0;
+  --pf-ink-muted: #C5D78A;
+  --pf-ink-subtle: #9AB768;
+  --pf-border: #8BAC0F;
+  --pf-border-subtle: rgba(139, 172, 15, 0.28);
+
+  --pf-primary: #8BAC0F;
+  --pf-primary-hover: #9EC412;
+  --pf-primary-ink: #172516;
+
+  --pf-secondary: #C5D78A;
+  --pf-secondary-ink: #172516;
+
+  --pf-accent: #C5D78A;
+  --pf-accent-ink: #172516;
+
+  --pf-pink: #6B8B4E;
+  --pf-pink-ink: #E8EED0;
+
+  --pf-shadow: 4px 4px 0px #0B130B;
+  --pf-shadow-lg: 6px 6px 0px #0B130B;
+  --pf-shadow-hover: 2px 2px 0px #0B130B;
+  --pf-grid-color: rgba(139, 172, 15, 0.09);
+  --pf-header-bg: rgba(23, 37, 22, 0.95);
+  --pf-marquee-bg: #8BAC0F;
+  --pf-marquee-ink: #172516;
+  --pf-code-bg: #0E180E;
+  --pf-code-ink: #C5D78A;
+}
+
+/* ==========================================================================
+   EDITION 03: CYBER ARCADE — NEON DARK (DEFAULT FOR CYBER)
+   ========================================================================== */
+html[data-edition="cyber"] {
+  --pf-radius-sm: 2px;
+  --pf-radius-md: 6px;
+  --pf-radius-lg: 10px;
+
+  --pf-bg: #080B1C;
+  --pf-bg-alt: #0D122B;
+  --pf-surface: #111736;
+  --pf-surface-elevated: #171F47;
+  --pf-surface-muted: #0B0F26;
+  --pf-ink: #F4F7FF;
+  --pf-ink-muted: #B8C2E6;
+  --pf-ink-subtle: #8C98C7;
+  --pf-border: #00E5FF;
+  --pf-border-subtle: rgba(0, 229, 255, 0.24);
+
+  --pf-primary: #00E5FF;
+  --pf-primary-hover: #4FF0FF;
+  --pf-primary-ink: #080B1C;
+
+  --pf-secondary: #FF39C8;
+  --pf-secondary-ink: #080B1C;
+
+  --pf-accent: #C8FF38;
+  --pf-accent-ink: #080B1C;
+
+  --pf-pink: #8957FF;
+  --pf-pink-ink: #FFFFFF;
+
+  --pf-success: #C8FF38;
+  --pf-warning: #FFD84D;
+  --pf-danger: #FF4D6D;
+
+  --pf-shadow: 0 0 0 1px rgba(0, 229, 255, 0.3), 4px 4px 0px #8957FF;
+  --pf-shadow-lg: 0 0 24px rgba(0, 229, 255, 0.22), 6px 6px 0px #FF39C8;
+  --pf-shadow-hover: 0 0 18px rgba(0, 229, 255, 0.38), 2px 2px 0px #00E5FF;
+  --pf-glow: 0 0 20px rgba(0, 229, 255, 0.25);
+  --pf-grid-color: rgba(0, 229, 255, 0.08);
+  --pf-header-bg: rgba(8, 11, 28, 0.92);
+  --pf-marquee-bg: #111736;
+  --pf-marquee-ink: #00E5FF;
+  --pf-code-bg: #050714;
+  --pf-code-ink: #C8FF38;
+}
+
+/* ==========================================================================
+   EDITION 03: CYBER ARCADE — DAYLIGHT LAB (LIGHT MODE)
+   ========================================================================== */
+html[data-edition="cyber"][data-theme="light"] {
+  --pf-bg: #EEF2FF;
+  --pf-bg-alt: #E2E8FC;
+  --pf-surface: #FFFFFF;
+  --pf-surface-elevated: #F8FAFF;
+  --pf-surface-muted: #E6ECFF;
+  --pf-ink: #080B1C;
+  --pf-ink-muted: #323A61;
+  --pf-ink-subtle: #555E8A;
+  --pf-border: #080B1C;
+  --pf-border-subtle: rgba(8, 11, 28, 0.14);
+
+  --pf-primary: #6D3DF5;
+  --pf-primary-hover: #5828DE;
+  --pf-primary-ink: #FFFFFF;
+
+  --pf-secondary: #008FA3;
+  --pf-secondary-ink: #FFFFFF;
+
+  --pf-accent: #C8FF38;
+  --pf-accent-ink: #080B1C;
+
+  --pf-pink: #D91B9B;
+  --pf-pink-ink: #FFFFFF;
+
+  --pf-shadow: 4px 4px 0px #080B1C;
+  --pf-shadow-lg: 6px 6px 0px #6D3DF5;
+  --pf-shadow-hover: 2px 2px 0px #080B1C;
+  --pf-glow: none;
+  --pf-grid-color: rgba(109, 61, 245, 0.07);
+  --pf-header-bg: rgba(238, 242, 255, 0.94);
+  --pf-marquee-bg: #080B1C;
+  --pf-marquee-ink: #00E5FF;
+  --pf-code-bg: #080B1C;
+  --pf-code-ink: #00E5FF;
+}

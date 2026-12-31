@@ -1,0 +1,135 @@
+/* ==========================================================================
+   PixelFolio — Responsive Breakpoint Architecture (responsive.css)
+   Tested across 320px, 375px, 425px, 576px, 768px, 992px, 1200px, 1440px, 1920px
+   ========================================================================== */
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1240px;
+  }
+}
+
+/* Below Desktop Nav Collapse (< 992px) */
+@media (max-width: 991.98px) {
+  .pf-section {
+    padding: 4rem 0;
+  }
+
+  .pf-hero {
+    padding: 3.25rem 0 3rem;
+  }
+
+  .pf-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-navbar {
+    min-height: 66px;
+  }
+}
+
+/* Tablet & Landscape Mobile (< 768px) */
+@media (max-width: 767.98px) {
+  .pf-section {
+    padding: 3.25rem 0;
+  }
+
+  .pf-page-banner {
+    padding: 2.5rem 0 2.25rem;
+  }
+
+  .pf-card {
+    padding: 1.35rem;
+  }
+
+  .pf-demo-stage {
+    flex-direction: column-reverse;
+    aspect-ratio: auto;
+    padding: 1.25rem;
+  }
+
+  .pf-demo-mini-char {
+    width: 100%;
+    max-height: 200px;
+  }
+
+  .pf-timeline {
+    padding-left: 1.85rem;
+  }
+
+  .pf-timeline-node {
+    left: -1.85rem;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Small Mobile (320px - 575.98px) */
+@media (max-width: 575.98px) {
+  .pf-navbar {
+    min-height: 62px;
+    gap: 0.75rem;
+  }
+
+  .pf-brand {
+    font-size: 1.02rem;
+  }
+
+  .pf-brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pf-hero-stats {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .pf-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pf-btn-group-mobile-stack {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .pf-filter-bar {
+    display: flex;
+    width: 100%;
+  }
+
+  .pf-filter-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .pf-back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Ultra-Narrow Viewports (320px - 374px) */
+@media (max-width: 374.98px) {
+  .pf-display-hero {
+    font-size: 2.05rem;
+  }
+
+  .pf-kicker {
+    font-size: 0.6rem;
+  }
+
+  .pf-card {
+    padding: 1.1rem;
+  }
+}
