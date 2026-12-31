@@ -36,6 +36,11 @@ public class CloudinaryImageService {
         this.cloudName = cloudName;
         this.apiKey = apiKey;
         this.apiSecret = apiSecret;
+        LOGGER.info(
+                "Cloudinary config: cloud_name={}, api_key_present={}, api_secret_present={}",
+                cloudName.isBlank() ? "(vacío)" : cloudName,
+                !apiKey.isBlank(),
+                !apiSecret.isBlank());
     }
 
     public String upload(MultipartFile file) {
