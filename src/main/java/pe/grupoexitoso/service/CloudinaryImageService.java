@@ -71,7 +71,8 @@ public class CloudinaryImageService {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "No se pudo conectar con Cloudinary.", exception);
         } catch (RuntimeException exception) {
             LOGGER.error("Cloudinary rechazó la imagen (cloud_name={})", cloudName, exception);
-            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Cloudinary rechazó la carga de la imagen.", exception);
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY, cloudinaryErrorMessage(exception), exception);
         }
         Object secureUrl = result.get("secure_url");
         if (secureUrl instanceof String url && !url.isBlank()) {
@@ -83,6 +84,24 @@ public class CloudinaryImageService {
 
     private boolean isConfigured() {
         return !cloudName.isBlank() && !apiKey.isBlank() && !apiSecret.isBlank();
+    }
+
+    /**
+     * No devolvemos la excepción completa porque algunos SDK incluyen datos de la
+     * petición. Solo exponemos diagnósticos conocidos y seguros para corregir Render.
+     */
+    private String cloudinaryErrorMessage(RuntimeException exception) {
+        String detail = exception.getMessage() == null ? "" : exception.getMessage().toLowerCase(Locale.ROOT);
+        if (detail.contains("cloud_name") || detail.contains("cloud name")) {
+            return "Cloudinary rechazó la carga: revisa CLOUDINARY_CLOUD_NAME en Render.";
+        }
+        if (detail.contains("api key") || detail.contains("apikey") || detail.contains("invalid api")) {
+            return "Cloudinary rechazó la carga: revisa CLOUDINARY_API_KEY en Render.";
+        }
+        if (detail.contains("signature") || detail.contains("authentication") || detail.contains("unauthorized")) {
+            return "Cloudinary rechazó la carga: revisa CLOUDINARY_API_SECRET y vuelve a desplegar.";
+        }
+        return "Cloudinary rechazó la carga. Revisa las credenciales de Cloudinary en Render.";
     }
 
     private void validateImage(byte[] bytes) throws IOException {
