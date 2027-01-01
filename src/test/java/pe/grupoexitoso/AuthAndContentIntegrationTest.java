@@ -31,8 +31,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import pe.grupoexitoso.repository.UserRepository;
 
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:grupo-test;DB_CLOSE_DELAY=-1",
-        "spring.jpa.hibernate.ddl-auto=create-drop",
         "app.admin.name=TestAdmin",
         "app.admin.email=admin@example.test",
         "app.admin.password=123456",

@@ -125,9 +125,13 @@
 
   async function loadContent() {
     state = await api('/api/content');
-    state.left4dead = state.left4dead || {people:[],scores:[]};
-    state.left4dead.people = state.left4dead.people || [];
-    state.left4dead.scores = state.left4dead.scores || [];
+    normalizeLeft4Dead();
+  }
+
+  function normalizeLeft4Dead() {
+    state.left4dead = state.left4dead || {};
+    state.left4dead.people = Array.isArray(state.left4dead.people) ? state.left4dead.people : [];
+    state.left4dead.scores = Array.isArray(state.left4dead.scores) ? state.left4dead.scores : [];
   }
 
   function loadState() {
@@ -177,7 +181,10 @@
   }
 
   async function saveState() {
-    state = await api('/api/content', {method:'PUT', body:JSON.stringify(state)});
+    const saved = await api('/api/content', {method:'PUT', body:JSON.stringify(state)});
+    if (!saved || typeof saved !== 'object') throw new Error('El servidor no confirmó el guardado.');
+    state = saved;
+    normalizeLeft4Dead();
   }
 
   function showError(message) {
@@ -786,7 +793,7 @@
       : '<p class="pf-text-muted">No hay filas de puntaje. La tabla pública está vacía.</p>';
     box.innerHTML = `<h2 class="h4">Tabla de Left 4 dead</h2>
       <div class="d-flex flex-wrap gap-2 mb-4">
-        <button class="pf-btn pf-btn-primary" data-action="add-left-score" ${section.people.length ? '' : 'disabled'}>+ Agregar fila</button>
+         <button class="pf-btn pf-btn-primary" data-action="add-left-score">+ Agregar fila</button>
         <button class="pf-btn pf-btn-secondary" data-action="add-left-person">+ Añadir persona</button>
       </div>
       <h3 class="h5">Puntajes</h3>${scoreRows}
@@ -879,7 +886,7 @@
 
   function addLeftScore() {
     if (!state.left4dead.people.length) {
-      showError('Añade primero una persona para poder crear una fila de puntaje.');
+      addLeftPerson();
       return;
     }
     modal('Agregar fila de puntaje', [
